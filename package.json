@@ -1,6 +1,6 @@
 {
   "name": "sseglass",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Replay LLM event streams, reconstruct fragmented tool calls and catch truncated responses in a local inspector.",
   "license": "MIT",
   "repository": {
@@ -56,7 +56,8 @@
     ".claude-plugin",
     ".codex-plugin",
     "plugins",
-    "PLUGIN.md"
+    "PLUGIN.md",
+    "!docs/walkthrough"
   ],
   "scripts": {
     "test:types": "tsc --strict --noEmit --target es2022 --module NodeNext scripts/api-example.mts",
@@ -66,7 +67,8 @@
     "demo": "node cli.js --demo",
     "plugin:sync": "node scripts/sync-plugin.mjs",
     "plugin:check": "node scripts/sync-plugin.mjs --check",
-    "mcp": "node agent/server.mjs"
+    "mcp": "node agent/server.mjs",
+    "walkthrough": "node scripts/walkthrough.mjs"
   },
   "devDependencies": {
     "axe-core": "4.10.3",

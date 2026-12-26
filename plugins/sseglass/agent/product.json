@@ -1,6 +1,6 @@
 {
   "title": "SSEGlass",
-  "short": "Diagnose LLM streams and partial tool calls",
+  "short": "Inspect model event streams",
   "skill": "inspect-stream",
   "color": "#167BB6",
   "en": "Find the first broken event in this stream and explain the evidence.",
@@ -46,5 +46,7 @@
       "Export diagnostics",
       "导出诊断"
     ]
-  ]
+  ],
+  "listing": "Reconstruct a captured SSE or JSONL model response, check fragmented tool arguments and compare two streams. Diagnostic output identifies invalid tool JSON, missing terminal events and measured timing gaps. Supply timestamps for latency analysis. The inspector reads supplied data and never executes recorded calls or connects to the recorded endpoint.",
+  "quickstart": "Paste a synthetic capture without headers. Compare a baseline with a candidate to see whether equal text masks a change in final status. Recorded calls are never run."
 }

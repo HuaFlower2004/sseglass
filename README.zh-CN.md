@@ -4,7 +4,7 @@
 
 **[中文演示](https://huaflower2004.github.io/sseglass/?lang=zh)** · [下载](https://github.com/HuaFlower2004/sseglass/releases/latest) · [English](README.md) · [中文调试器](docs/index.html?lang=zh) · [断流样例](examples/interrupted.jsonl)
 
-**[安装 Codex](https://huaflower2004.github.io/sseglass/?lang=zh&install=codex)** · **[安装 Claude Code](https://huaflower2004.github.io/sseglass/?lang=zh&install=claude)** · [Plugin ZIP](https://github.com/HuaFlower2004/sseglass/releases/download/v0.3.0/sseglass-plugin-0.3.0.zip) · [隐私](PRIVACY.md)
+**[安装 Codex](https://huaflower2004.github.io/sseglass/?lang=zh&install=codex)** · **[安装 Claude Code](https://huaflower2004.github.io/sseglass/?lang=zh&install=claude)** · [Plugin ZIP](https://github.com/HuaFlower2004/sseglass/releases/download/v0.3.1/sseglass-plugin-0.3.1.zip) · [隐私](PRIVACY.md) · [视频与可复现实例](https://huaflower2004.github.io/sseglass/walkthrough/)
 
 ![流式响应调试界面](docs/tour.gif)
 

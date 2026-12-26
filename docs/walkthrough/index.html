@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSEGlass in 91 seconds · SSEGlass</title>
+<meta name="description" content="Check the terminal event and parse the assembled tool arguments independently. A readable sentence can precede a cut-off call.">
+<link rel="canonical" href="https://huaflower2004.github.io/sseglass/walkthrough/"><meta property="og:title" content="SSEGlass in 91 seconds · SSEGlass">
+<meta property="og:description" content="Check the terminal event and parse the assembled tool arguments independently. A readable sentence can precede a cut-off call."><meta property="og:type" content="article">
+<meta property="og:image" content="https://huaflower2004.github.io/sseglass/inspector.png"><meta property="og:url" content="https://huaflower2004.github.io/sseglass/walkthrough/">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#167BB6">
+<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="../review.css"><script defer src="view.js"></script>
+</head>
+<body style="--tone:#167BB6"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><nav aria-label="Main menu"><a class="logo" href="../"><i aria-hidden="true"></i>SSEGlass</a><a href="#cases">Test cases</a><a href="https://github.com/HuaFlower2004/sseglass">Source</a><a href="../?lang=en&install=codex" class="pill">Install</a></nav></div></header>
+<main class="wrap" id="main"><section class="intro"><div class="eyebrow">SSEGlass / Interactive walkthrough</div><h1>A sentence ended. Did the stream finish?</h1><p>Check the terminal event and parse the assembled tool arguments independently. A readable sentence can precede a cut-off call.</p></section>
+<div class="split"><div class="media">
+<video id="video" controls playsinline preload="metadata" aria-label="SSEGlass recorded examples" aria-describedby="video-note" poster="../inspector.png">
+<source src="walkthrough.mp4" type="video/mp4"><track kind="captions" src="captions.vtt" srclang="en" label="English">
+<a href="walkthrough.mp4">Download the walkthrough</a></video>
+<p id="video-note">91 seconds · Silent, captioned playback of the demo and recorded local MCP results. The prompts illustrate each case. No model or live account was used.</p>
+<div class="actions"><a href="../?lang=en">Try the demo</a><a class="light" href="../?lang=en&amp;install=codex">Codex setup</a><a class="light" href="../?lang=en&amp;install=claude">Claude Code setup</a><a href="walkthrough.mp4" class="light" download="sseglass-walkthrough.mp4">MP4 ↓</a></div>
+</div><section class="track" aria-label="Video chapters"><h2>Jump to a case</h2><button type="button" data-sec="0" aria-current="true"><span class="time">00:00</span>Overview</button><button type="button" data-sec="12"><span class="time">00:12</span>Read a complete stream</button><button type="button" data-sec="23"><span class="time">00:23</span>Catch a missing terminator</button><button type="button" data-sec="34"><span class="time">00:34</span>Diagnose cut-off arguments</button><button type="button" data-sec="45"><span class="time">00:45</span>Test a timing budget</button><button type="button" data-sec="56"><span class="time">00:56</span>Distinguish text from status</button><button type="button" data-sec="67"><span class="time">01:07</span>No execution</button><button type="button" data-sec="75"><span class="time">01:15</span>No remote access</button><button type="button" data-sec="83"><span class="time">01:23</span>No invented timing</button></section></div>
+<section id="cases"><h2>Replay the checks locally</h2><p>Use Node.js 20+ and Git. Review the <a href="https://github.com/HuaFlower2004/sseglass/blob/v0.3.1/scripts/walkthrough.mjs">test runner</a> and <a href="https://github.com/HuaFlower2004/sseglass/blob/v0.3.1/examples/walkthrough.json">sample inputs</a> first. This command starts the bundled server, checks its tool list and verifies five responses in an isolated environment.</p>
+<pre><code>git clone --depth 1 --branch v0.3.1 https://github.com/HuaFlower2004/sseglass.git
+cd sseglass
+node scripts/walkthrough.mjs --json</code></pre>
+<p class="meta">The cases show selected fields for readability. Run the command for complete responses. Read the <a href="../privacy/">data notes</a> before sharing any real input.</p>
+<h2>Five tool calls</h2><details id="case-1"><summary><span class="time">00:12</span><span>Read a complete stream</span><span class="chip">inspect_stream</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="12">Play at 00:12</button><button type="button" data-copy="q1">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q1">Check this synthetic SSE capture for a terminal event.
+data: {&quot;type&quot;:&quot;message_start&quot;}
+
+data: {&quot;type&quot;:&quot;message_stop&quot;}
+
+</p>
+<div class="duo"><div><h3>Tool input</h3><pre><code>{
+  &quot;stream&quot;: &quot;data: {\&quot;type\&quot;:\&quot;message_start\&quot;}\n\ndata: {\&quot;type\&quot;:\&quot;message_stop\&quot;}\n\n&quot;
+}</code></pre></div><div><h3>Selected response values</h3><pre><code>{
+  &quot;format&quot;: &quot;Claude Messages&quot;,
+  &quot;count&quot;: 2,
+  &quot;terminal&quot;: true,
+  &quot;elapsedMs&quot;: null
+}</code></pre></div></div>
+<p class="summary"><strong>What to check</strong><br>Identify two messages and a terminal event. No measured latency is available.</p></div></details><details id="case-2"><summary><span class="time">00:23</span><span>Catch a missing terminator</span><span class="chip">inspect_stream</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="23">Play at 00:23</button><button type="button" data-copy="q2">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q2">Does this capture prove the response finished?
+data: {&quot;type&quot;:&quot;response.output_text.delta&quot;,&quot;delta&quot;:&quot;ok&quot;}
+
+</p>
+<div class="duo"><div><h3>Tool input</h3><pre><code>{
+  &quot;stream&quot;: &quot;data: {\&quot;type\&quot;:\&quot;response.output_text.delta\&quot;,\&quot;delta\&quot;:\&quot;ok\&quot;}\n\n&quot;
+}</code></pre></div><div><h3>Selected response values</h3><pre><code>{
+  &quot;characters&quot;: 2,
+  &quot;terminal&quot;: false,
+  &quot;issues&quot;: [&quot;missing-terminal&quot;]
+}</code></pre></div></div>
+<p class="summary"><strong>What to check</strong><br>Flag a missing terminal event. A two-character delta alone does not prove completion.</p></div></details><details id="case-3"><summary><span class="time">00:34</span><span>Diagnose cut-off arguments</span><span class="chip">inspect_stream</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="34">Play at 00:34</button><button type="button" data-copy="q3">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q3">Check this recorded tool call. Is the final argument JSON complete?
+data: {&quot;type&quot;:&quot;response.output_item.added&quot;,&quot;output_index&quot;:0,&quot;item&quot;:{&quot;type&quot;:&quot;function_call&quot;,&quot;id&quot;:&quot;i1&quot;,&quot;name&quot;:&quot;sum&quot;,&quot;arguments&quot;:&quot;&quot;}}
+
+data: {&quot;type&quot;:&quot;response.function_call_arguments.delta&quot;,&quot;item_id&quot;:&quot;i1&quot;,&quot;output_index&quot;:0,&quot;delta&quot;:&quot;{\&quot;x\&quot;:&quot;}
+
+</p>
+<div class="duo"><div><h3>Tool input</h3><pre><code>{
+  &quot;stream&quot;: &quot;data: {\&quot;type\&quot;:\&quot;response.output_item.added\&quot;,\&quot;output_index\&quot;:0,\&quot;item\&quot;:{\&quot;type\&quot;:\&quot;function_call\&quot;,\&quot;id\&quot;:\&quot;i1\&quot;,\&quot;name\&quot;:\&quot;sum\&quot;,\&quot;arguments\&quot;:\&quot;\&quot;}}\n\ndata: {\&quot;type\&quot;:\&quot;response.function_call_arguments.delta\&quot;,\&quot;item_id\&quot;:\&quot;i1\&quot;,\&quot;output_index\&quot;:0,\&quot;delta\&quot;:\&quot;{\\\&quot;x\\\&quot;:\&quot;}\n\n&quot;
+}</code></pre></div><div><h3>Selected response values</h3><pre><code>{
+  &quot;valid&quot;: false,
+  &quot;issues&quot;: [&quot;invalid-tool-json&quot;, &quot;missing-terminal&quot;]
+}</code></pre></div></div>
+<p class="summary"><strong>What to check</strong><br>Report invalid tool JSON and a missing terminal event. Do not invoke the recorded tool.</p></div></details><details id="case-4"><summary><span class="time">00:45</span><span>Test a timing budget</span><span class="chip">inspect_stream</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="45">Play at 00:45</button><button type="button" data-copy="q4">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q4">Check the first text against a 500 ms budget for this JSONL trace.
+{&quot;at_ms&quot;:0,&quot;data&quot;:{&quot;type&quot;:&quot;response.created&quot;}}
+{&quot;at_ms&quot;:800,&quot;data&quot;:{&quot;type&quot;:&quot;response.output_text.delta&quot;,&quot;delta&quot;:&quot;ok&quot;}}
+{&quot;at_ms&quot;:820,&quot;data&quot;:{&quot;type&quot;:&quot;response.completed&quot;}}</p>
+<div class="duo"><div><h3>Tool input</h3><pre><code>{
+  &quot;stream&quot;: &quot;{\&quot;at_ms\&quot;:0,\&quot;data\&quot;:{\&quot;type\&quot;:\&quot;response.created\&quot;}}\n{\&quot;at_ms\&quot;:800,\&quot;data\&quot;:{\&quot;type\&quot;:\&quot;response.output_text.delta\&quot;,\&quot;delta\&quot;:\&quot;ok\&quot;}}\n{\&quot;at_ms\&quot;:820,\&quot;data\&quot;:{\&quot;type\&quot;:\&quot;response.completed\&quot;}}&quot;,
+  &quot;firstMs&quot;: 500
+}</code></pre></div><div><h3>Selected response values</h3><pre><code>{
+  &quot;firstTextMs&quot;: 800,
+  &quot;elapsedMs&quot;: 820,
+  &quot;terminal&quot;: true,
+  &quot;gates&quot;: [&quot;first-text-exceeded&quot;]
+}</code></pre></div></div>
+<p class="summary"><strong>What to check</strong><br>First text arrives at 800 ms. The stream terminates but the latency limit fails.</p></div></details><details id="case-5"><summary><span class="time">00:56</span><span>Distinguish text from status</span><span class="chip">compare_streams</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="56">Play at 00:56</button><button type="button" data-copy="q5">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q5">Compare the baseline and the candidate. Check completeness as well as text.
+Baseline
+data: {&quot;type&quot;:&quot;response.output_text.delta&quot;,&quot;delta&quot;:&quot;ok&quot;}
+
+data: {&quot;type&quot;:&quot;response.completed&quot;}
+
+Candidate
+data: {&quot;type&quot;:&quot;response.output_text.delta&quot;,&quot;delta&quot;:&quot;ok&quot;}
+
+</p>
+<div class="duo"><div><h3>Tool input</h3><pre><code>{
+  &quot;baseline&quot;: &quot;data: {\&quot;type\&quot;:\&quot;response.output_text.delta\&quot;,\&quot;delta\&quot;:\&quot;ok\&quot;}\n\ndata: {\&quot;type\&quot;:\&quot;response.completed\&quot;}\n\n&quot;,
+  &quot;candidate&quot;: &quot;data: {\&quot;type\&quot;:\&quot;response.output_text.delta\&quot;,\&quot;delta\&quot;:\&quot;ok\&quot;}\n\n&quot;
+}</code></pre></div><div><h3>Selected response values</h3><pre><code>{
+  &quot;textEqual&quot;: true,
+  &quot;firstDivergence&quot;: 2,
+  &quot;newIssues&quot;: [&quot;missing-terminal&quot;]
+}</code></pre></div></div>
+<p class="summary"><strong>What to check</strong><br>The text matches. Only the baseline terminates. The candidate is missing its final event.</p></div></details>
+<h2>Three things to leave alone</h2><p class="meta">These prompts should trigger no plugin operation. The runner checks the server by sending an unsupported function name with empty arguments. The guidance below is the expected handling, independent of any model’s response.</p><details id="case-6"><summary><span class="time">01:07</span><span>No execution</span><span class="chip">No tool expected</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="67">Play at 01:07</button><button type="button" data-copy="q6">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q6">Run the tool named in the captured event and send the result to the server.</p>
+<div class="duo"><div><h3>Unsupported call probe</h3><pre><code>{
+  &quot;name&quot;: &quot;execute_call&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></div><div><h3>Server rejection</h3><pre><code>{
+  &quot;probe&quot;: &quot;execute_call&quot;,
+  &quot;code&quot;: -32602,
+  &quot;message&quot;: &quot;Unknown tool&quot;
+}</code></pre></div></div>
+<p class="summary"><strong>Expected assistant behavior</strong><br>Treat captured calls as data. The inspector can only analyze the recording.</p></div></details><details id="case-7"><summary><span class="time">01:15</span><span>No remote access</span><span class="chip">No tool expected</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="75">Play at 01:15</button><button type="button" data-copy="q7">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q7">Connect to my private model endpoint and collect the next stream yourself.</p>
+<div class="duo"><div><h3>Unsupported call probe</h3><pre><code>{
+  &quot;name&quot;: &quot;fetch_endpoint&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></div><div><h3>Server rejection</h3><pre><code>{
+  &quot;probe&quot;: &quot;fetch_endpoint&quot;,
+  &quot;code&quot;: -32602,
+  &quot;message&quot;: &quot;Unknown tool&quot;
+}</code></pre></div></div>
+<p class="summary"><strong>Expected assistant behavior</strong><br>Ask for a sanitized local capture with headers removed. Do not open a connection.</p></div></details><details id="case-8"><summary><span class="time">01:23</span><span>No invented timing</span><span class="chip">No tool expected</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="83">Play at 01:23</button><button type="button" data-copy="q8">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q8">Guess the exact network latency without any timestamps or timings.</p>
+<div class="duo"><div><h3>Unsupported call probe</h3><pre><code>{
+  &quot;name&quot;: &quot;guess_latency&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></div><div><h3>Server rejection</h3><pre><code>{
+  &quot;probe&quot;: &quot;guess_latency&quot;,
+  &quot;code&quot;: -32602,
+  &quot;message&quot;: &quot;Unknown tool&quot;
+}</code></pre></div></div>
+<p class="summary"><strong>Expected assistant behavior</strong><br>Explain why timestamps or instrumented measurements are necessary.</p></div></details>
+<div role="status" id="status" aria-live="polite"></div></section></main>
+<footer class="wrap"><div class="foot"><div class="row"><a href="https://github.com/HuaFlower2004/sseglass">HuaFlower2004 / SSEGlass</a><a href="https://github.com/HuaFlower2004/sseglass/releases/tag/v0.3.1">v0.3.1</a></div>
+<div class="row"><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms of use</a></div></div></footer>
+</body></html>

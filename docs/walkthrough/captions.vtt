@@ -1,0 +1,72 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+SSEGlass. A sentence ended. Did the stream finish?
+
+00:00:05.000 --> 00:00:12.000
+Check the terminal event and parse the assembled tool arguments
+independently. A readable sentence can precede a cut-off call.
+
+00:00:12.000 --> 00:00:17.000
+Read a complete stream. Check this synthetic SSE capture for a
+terminal event.
+
+00:00:17.000 --> 00:00:23.000
+Identify two messages and a terminal event. No measured latency
+is available.
+
+00:00:23.000 --> 00:00:28.000
+Catch a missing terminator. Does this capture prove the response
+finished?
+
+00:00:28.000 --> 00:00:34.000
+Flag a missing terminal event. A two-character delta alone does
+not prove completion.
+
+00:00:34.000 --> 00:00:39.000
+Diagnose cut-off arguments. Check this recorded tool call. Is
+the final argument JSON complete?
+
+00:00:39.000 --> 00:00:45.000
+Report invalid tool JSON and a missing terminal event. Do not
+invoke the recorded tool.
+
+00:00:45.000 --> 00:00:50.000
+Test a timing budget. Check the first text against a 500 ms
+budget for this JSONL trace.
+
+00:00:50.000 --> 00:00:56.000
+First text arrives at 800 ms. The stream terminates but the
+latency limit fails.
+
+00:00:56.000 --> 00:01:01.000
+Distinguish text from status. Compare the baseline and the
+candidate. Check completeness as well as text.
+
+00:01:01.000 --> 00:01:07.000
+The text matches. Only the baseline terminates. The candidate is
+missing its final event.
+
+00:01:07.000 --> 00:01:12.000
+No execution. Run the tool named in the captured event and send
+the result to the server.
+
+00:01:12.000 --> 00:01:15.000
+Expected handling. Treat captured calls as data. The inspector
+can only analyze the recording.
+
+00:01:15.000 --> 00:01:20.000
+No remote access. Connect to my private model endpoint and
+collect the next stream yourself.
+
+00:01:20.000 --> 00:01:23.000
+Expected handling. Ask for a sanitized local capture with
+headers removed. Do not open a connection.
+
+00:01:23.000 --> 00:01:28.000
+No invented timing. Guess the exact network latency without any
+timestamps or timings.
+
+00:01:28.000 --> 00:01:31.000
+Expected handling. Explain why timestamps or instrumented
+measurements are necessary.

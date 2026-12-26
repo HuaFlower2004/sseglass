@@ -1,5 +1,5 @@
 interface:
   display_name: "SSEGlass"
-  short_description: "Diagnose LLM streams and partial tool calls"
+  short_description: "Inspect model event streams"
   brand_color: "#167BB6"
   default_prompt: "Use $inspect-stream to find the first broken event in this stream and explain the evidence."

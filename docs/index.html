@@ -2709,7 +2709,7 @@ if (saved) {
     </script>
   <script type="module">// Only the selected color scheme is remembered. Install commands are text.
 (() => {
-  const product = {"name":"sseglass","version":"0.3.0","initial":"night","title":"SSEGlass","short":"Diagnose LLM streams and partial tool calls","skill":"inspect-stream","color":"#167BB6","en":"Find the first broken event in this stream and explain the evidence.","zh":"找出流式响应中第一个异常事件，检查工具参数是否完整。","shot":"inspector.png","runtime":["core.js","server.js"],"actions":[["open","Open a capture","打开录制"],["paste","Paste a stream","粘贴响应流"],["pin","Pin current baseline","固定当前基准"],["jump","Next issue","下个异常"],["slow","Jump to the longest pause","跳转最长停顿"],["raw","Inspect raw event","查看原始事件"],["report","Export diagnostics","导出诊断"]]};
+  const product = {"name":"sseglass","version":"0.3.1","initial":"night","title":"SSEGlass","short":"Inspect model event streams","skill":"inspect-stream","color":"#167BB6","en":"Find the first broken event in this stream and explain the evidence.","zh":"找出流式响应中第一个异常事件，检查工具参数是否完整。","shot":"inspector.png","runtime":["core.js","server.js"],"actions":[["open","Open a capture","打开录制"],["paste","Paste a stream","粘贴响应流"],["pin","Pin current baseline","固定当前基准"],["jump","Next issue","下个异常"],["slow","Jump to the longest pause","跳转最长停顿"],["raw","Inspect raw event","查看原始事件"],["report","Export diagnostics","导出诊断"]],"listing":"Reconstruct a captured SSE or JSONL model response, check fragmented tool arguments and compare two streams. Diagnostic output identifies invalid tool JSON, missing terminal events and measured timing gaps. Supply timestamps for latency analysis. The inspector reads supplied data and never executes recorded calls or connects to the recorded endpoint.","quickstart":"Paste a synthetic capture without headers. Compare a baseline with a candidate to see whether equal text masks a change in final status. Recorded calls are never run."};
   const { name, version, initial, title, skill } = product;
   const by = (id) => document.getElementById(id);
   const cn = () => document.documentElement.lang.startsWith('zh');
@@ -2908,7 +2908,11 @@ if (saved) {
         say('Offline plugin ZIP', '离线插件包'),
         github + '/releases/download/v' + version + '/' + name + '-plugin-' + version + '.zip',
       ),
-      link(say('Privacy', '隐私说明'), github + '/blob/main/PRIVACY.md'),
+      link(
+        say('Video and cases', '视频与用例'),
+        'https://huaflower2004.github.io/' + name + '/walkthrough/',
+      ),
+      link(say('Privacy', '隐私说明'), 'https://huaflower2004.github.io/' + name + '/privacy/'),
     );
     guide.replaceChildren(
       heading(guide, say('Install plugin', '安装插件')),

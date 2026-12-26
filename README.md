@@ -4,7 +4,7 @@
 
 **[Live demo](https://huaflower2004.github.io/sseglass/)** · [Download](https://github.com/HuaFlower2004/sseglass/releases/latest) · [简体中文](README.zh-CN.md) · [Local inspector](docs/index.html) · [Interrupted capture](examples/interrupted.jsonl)
 
-**[Install for Codex](https://huaflower2004.github.io/sseglass/?lang=en&install=codex)** · **[Install for Claude Code](https://huaflower2004.github.io/sseglass/?lang=en&install=claude)** · [Plugin ZIP](https://github.com/HuaFlower2004/sseglass/releases/download/v0.3.0/sseglass-plugin-0.3.0.zip) · [Privacy](PRIVACY.md)
+**[Install for Codex](https://huaflower2004.github.io/sseglass/?lang=en&install=codex)** · **[Install for Claude Code](https://huaflower2004.github.io/sseglass/?lang=en&install=claude)** · [Plugin ZIP](https://github.com/HuaFlower2004/sseglass/releases/download/v0.3.1/sseglass-plugin-0.3.1.zip) · [Privacy](PRIVACY.md) · [Walkthrough and reproducible cases](https://huaflower2004.github.io/sseglass/walkthrough/)
 
 ![A recorded Responses stream reconstructed in SSEGlass](docs/tour.gif)
 

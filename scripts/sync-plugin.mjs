@@ -21,18 +21,24 @@ const market = 'odk-' + pkg.name;
 const ui = {
   displayName: meta.title,
   shortDescription: meta.short,
-  longDescription: pkg.description,
+  longDescription: meta.listing,
   developerName: standard.author.name,
   category: 'Developer Tools',
   capabilities: ['Read'],
   websiteURL: pkg.homepage,
-  privacyPolicyURL: standard.repository + '/blob/main/PRIVACY.md',
+  privacyPolicyURL: pkg.homepage + 'privacy/',
+  supportURL: pkg.homepage + 'support/',
+  termsOfServiceURL: pkg.homepage + 'terms/',
   defaultPrompt: [meta.en, meta.zh],
   brandColor: meta.color,
   logo: './assets/icon.png',
   composerIcon: './assets/icon.png',
   screenshots: ['./docs/' + meta.shot],
 };
+if (!ui.shortDescription.trim() || ui.shortDescription.length > 30 || ui.displayName.length > 30)
+  throw Error('Listing names and subtitles must fit within 30 characters.');
+if (ui.defaultPrompt.some((text) => text.length > 128))
+  throw Error('A starter prompt exceeds 128 characters.');
 const server = pkg.name + '-tools';
 const schema = 'https://agent-plugins.org/schemas/1.0.0/';
 const file = (name, data) => {
@@ -78,7 +84,7 @@ file('.claude-plugin/plugin.json', {
   ...standard,
   icon: './assets/icon.png',
   documentationUrl: pkg.homepage,
-  supportUrl: pkg.bugs,
+  supportUrl: ui.supportURL,
   privacyPolicyUrl: ui.privacyPolicyURL,
   mcpServers: { [server]: { command: 'node', args: ['${CLAUDE_PLUGIN_ROOT}/agent/server.mjs'] } },
 });
@@ -155,7 +161,9 @@ write(
 const intro = [
   '# ' + meta.title + ' for Codex and Claude Code',
   '',
-  pkg.description,
+  meta.listing,
+  '',
+  meta.quickstart,
   '',
   'The plugin provides a skill, local MCP tools and a bundled CLI. Node.js 20 or newer must be available on PATH. There is no package installation step, no background hook and no account sign-in at startup.',
   '',
@@ -167,7 +175,15 @@ const intro = [
     meta.skill +
     '`. In Codex, select the plugin skill from the skills menu.',
   '',
-  'Run `node cli.js --demo` inside this folder to see a synthetic result.',
+  'Inspect a [recorded walkthrough](' +
+    pkg.homepage +
+    'walkthrough/) or open the static demo to try a synthetic example.',
+  '',
+  'The tools work locally. Your host may send arguments and results to its service. Remove sensitive data before sharing inputs. [Support](' +
+    ui.supportURL +
+    ') · [Software terms](' +
+    ui.termsOfServiceURL +
+    ')',
   '',
   '[Source and full documentation](' +
     standard.repository +

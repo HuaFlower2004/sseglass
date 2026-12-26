@@ -1,6 +1,6 @@
 {
   "name": "sseglass",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Replay LLM event streams, reconstruct fragmented tool calls and catch truncated responses in a local inspector.",
   "author": {
     "name": "HuaFlower2004",
@@ -21,15 +21,17 @@
   "mcpServers": "./mcp.json",
   "interface": {
     "displayName": "SSEGlass",
-    "shortDescription": "Diagnose LLM streams and partial tool calls",
-    "longDescription": "Replay LLM event streams, reconstruct fragmented tool calls and catch truncated responses in a local inspector.",
+    "shortDescription": "Inspect model event streams",
+    "longDescription": "Reconstruct a captured SSE or JSONL model response, check fragmented tool arguments and compare two streams. Diagnostic output identifies invalid tool JSON, missing terminal events and measured timing gaps. Supply timestamps for latency analysis. The inspector reads supplied data and never executes recorded calls or connects to the recorded endpoint.",
     "developerName": "HuaFlower2004",
     "category": "Developer Tools",
     "capabilities": [
       "Read"
     ],
     "websiteURL": "https://huaflower2004.github.io/sseglass/",
-    "privacyPolicyURL": "https://github.com/HuaFlower2004/sseglass/blob/main/PRIVACY.md",
+    "privacyPolicyURL": "https://huaflower2004.github.io/sseglass/privacy/",
+    "supportURL": "https://huaflower2004.github.io/sseglass/support/",
+    "termsOfServiceURL": "https://huaflower2004.github.io/sseglass/terms/",
     "defaultPrompt": [
       "Find the first broken event in this stream and explain the evidence.",
       "找出流式响应中第一个异常事件，检查工具参数是否完整。"
