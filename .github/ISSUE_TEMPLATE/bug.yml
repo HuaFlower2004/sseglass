@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a reproducible issue in SSEGlass
+body:
+  - type: markdown
+    attributes:
+      value: Use only synthetic data. Remove secrets, private paths, prompts and session IDs.
+  - type: textarea
+    id: example
+    attributes:
+      label: Steps and minimal example
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: OS, runtime or browser version

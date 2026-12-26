@@ -1,0 +1,62 @@
+{
+  "name": "sseglass",
+  "version": "0.2.0",
+  "description": "Replay LLM event streams, reconstruct fragmented tool calls and catch truncated responses in a local inspector.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HuaFlower2004/sseglass.git"
+  },
+  "homepage": "https://huaflower2004.github.io/sseglass/",
+  "bugs": "https://github.com/HuaFlower2004/sseglass/issues",
+  "type": "module",
+  "keywords": [
+    "sse",
+    "llm",
+    "streaming",
+    "openai",
+    "anthropic",
+    "debugging"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "sseglass": "./cli.js"
+  },
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./node": {
+      "types": "./src/node.d.ts",
+      "default": "./src/node.js"
+    }
+  },
+  "files": [
+    "cli.js",
+    "src",
+    "docs",
+    "scripts",
+    "CHANGELOG.md",
+    "examples",
+    "test",
+    "*.cmd",
+    "README.zh-CN.md",
+    "CONTRIBUTING.md"
+  ],
+  "scripts": {
+    "test:types": "tsc --strict --noEmit --target es2022 --module NodeNext scripts/api-example.mts",
+    "test:browser": "node scripts/check-ui.cjs",
+    "test": "node --test",
+    "build": "node scripts/build.js",
+    "demo": "node cli.js --demo"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3"
+  }
+}

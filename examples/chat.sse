@@ -1,0 +1,6 @@
+data: {"choices":[{"index":0,"delta":{"content":"Status: "}}]}
+
+data: {"choices":[{"index":0,"delta":{"content":"ready."},"finish_reason":"stop"}]}
+
+data: [DONE]
+

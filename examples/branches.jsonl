@@ -1,0 +1,9 @@
+{"at_ms":0,"data":{"type":"response.created"}}
+{"at_ms":230,"data":{"type":"response.output_text.delta","delta":"I’ll compare "}}
+{"at_ms":358,"data":{"type":"response.output_text.delta","delta":"the two branches "}}
+{"at_ms":475,"data":{"type":"response.output_text.delta","delta":"and run the tests."}}
+{"at_ms":617,"data":{"type":"response.output_item.added","output_index":1,"item":{"type":"function_call","name":"compare_branches","id":"fn_1","arguments":""}}}
+{"at_ms":724,"data":{"type":"response.function_call_arguments.delta","item_id":"fn_1","output_index":1,"delta":"{\"base\":\"ma"}}
+{"at_ms":855,"data":{"type":"response.function_call_arguments.delta","item_id":"fn_1","output_index":1,"delta":"in\",\"head\":\"feat/cli\"}"}}
+{"at_ms":1170,"data":{"type":"response.function_call_arguments.done","item_id":"fn_1","output_index":1,"arguments":"{\"base\":\"main\",\"head\":\"feat/cli\"}"}}
+{"at_ms":1370,"data":{"type":"response.completed"}}

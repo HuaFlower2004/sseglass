@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>SSEGlass · Inspect model streams</title>
+    <style>
+      /* css */
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">
+          <svg viewBox="0 0 36 36"><path d="M3 18h6l5-13 8 26 5-13h6" /></svg>
+          SSEGlass
+        </div>
+        <div class="spacer"></div>
+        <button class="plain" id="lang">中文</button>
+        <button id="open" data-zh="打开文件">Open file</button>
+        <button id="paste" class="primary" data-zh="粘贴响应流">Paste stream</button>
+        <input type="file" id="file" hidden />
+      </nav>
+    </header>
+    <main>
+      <div class="head">
+        <h1 id="filename"></h1>
+        <select id="samples" aria-label="Samples">
+          <option value="branches.jsonl" data-zh="示例 · Responses">Demo · Responses</option>
+          <option value="interrupted.jsonl" data-zh="示例 · 中途断流">Demo · Interrupted</option>
+          <option value="messages.sse" data-zh="示例 · Claude">Demo · Claude</option>
+          <option value="chat.sse" data-zh="示例 · Chat">Demo · Chat</option>
+          <option value="mine" disabled data-zh="本地文件">Local capture</option>
+        </select>
+      </div>
+      <div id="notice" hidden role="alert"></div>
+      <div class="compareBar">
+        <button id="pin" data-zh="固定为基准">Pin baseline</button>
+        <button id="baselineFile" data-zh="导入基准">Load baseline</button>
+        <input type="file" id="reference" hidden />
+        <span id="pinned" role="status"></span>
+        <button id="removePin" hidden data-zh="移除">Clear</button>
+      </div>
+      <div id="comparison" hidden></div>
+      <section class="player">
+        <div class="facts">
+          <div>
+            <small data-zh="流协议">Protocol</small>
+            <strong id="format"></strong>
+          </div>
+          <div>
+            <small data-zh="事件">Events</small>
+            <strong id="count"></strong>
+          </div>
+          <div>
+            <small data-zh="首段文本">First text</small>
+            <strong id="first"></strong>
+          </div>
+          <div>
+            <small data-zh="最长间隔">Longest gap</small>
+            <strong id="gap"></strong>
+          </div>
+          <div>
+            <small data-zh="流状态">Status</small>
+            <strong id="status"></strong>
+          </div>
+        </div>
+        <div id="rail"></div>
+        <div class="traceStats">
+          <span id="percentiles"></span>
+          <button id="slow" data-zh="跳至最长间隔">Longest pause</button>
+          <button id="jump" data-zh="下一个异常">Next issue</button>
+        </div>
+        <div class="row">
+          <button class="primary" id="play" aria-label="Replay">▶</button>
+          <span id="time"></span>
+          <input type="range" id="seek" aria-label="Playhead" min="1" />
+          <select id="speed" aria-label="Speed">
+            <option value=".25">0.25×</option>
+            <option value=".5" selected>0.5×</option>
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+      </section>
+      <div class="panes">
+        <section class="events">
+          <div class="bar">
+            <h2 data-zh="事件时间线">Event timeline</h2>
+            <input
+              type="search"
+              id="find"
+              aria-label="Filter event type"
+              placeholder="Filter type…"
+            />
+            <span id="shown"></span>
+          </div>
+          <div id="feed"></div>
+        </section>
+        <section class="output">
+          <div class="bar">
+            <h2 data-zh="重组结果">Reconstruction</h2>
+            <button id="raw" data-zh="查看原始事件">Raw event</button>
+          </div>
+          <div id="result"></div>
+        </section>
+      </div>
+      <div class="bottom">
+        <p data-zh="本地回放。工具参数仅展示，不会执行。时间仅来自有时间戳的采集。">
+          Local replay. Tool calls never execute. Timing needs a timestamped capture.
+        </p>
+        <button id="report" data-zh="导出诊断 JSON">Export diagnostics</button>
+      </div>
+    </main>
+    <dialog id="editor">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 data-zh="粘贴 SSE 或 JSONL">Paste SSE or JSONL</h2>
+      <p data-zh="每次导入一条响应流，不包含请求头。时间戳可选。">
+        Use one response stream without request headers. Timestamps are optional.
+      </p>
+      <textarea
+        id="input"
+        spellcheck="false"
+        aria-label="Paste a stream"
+        placeholder="data: …"
+      ></textarea>
+      <p id="error" role="alert"></p>
+      <button id="load" class="primary" data-zh="分析">Inspect</button>
+    </dialog>
+    <dialog id="details">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 id="eventname"></h2>
+      <pre id="payload"></pre>
+    </dialog>
+    <!-- capture -->
+    <script type="module">
+      /* js */
+    </script>
+  </body>
+</html>
