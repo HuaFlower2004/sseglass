@@ -69,6 +69,23 @@
             <strong id="status"></strong>
           </div>
         </div>
+        <div class="legendRow">
+          <div id="kinds">
+            <button data-kind="text" style="--event: #77dafa" aria-pressed="false" data-zh="文本">
+              Text
+            </button>
+            <button data-kind="tool" style="--event: #ffc575" aria-pressed="false" data-zh="工具">
+              Tools
+            </button>
+            <button data-kind="end" style="--event: #74dfb0" aria-pressed="false" data-zh="结束">
+              End
+            </button>
+            <button data-kind="other" style="--event: #b3a5ff" aria-pressed="false" data-zh="其他">
+              Other
+            </button>
+          </div>
+          <span data-zh="点色块跳转 · 左右键逐帧">Select a bar · ← → to step</span>
+        </div>
         <div id="rail"></div>
         <div class="traceStats">
           <span id="percentiles"></span>
@@ -116,6 +133,7 @@
         <button id="report" data-zh="导出诊断 JSON">Export diagnostics</button>
       </div>
     </main>
+    <div id="dropZone" data-zh="松开以打开响应流" hidden>Drop one stream to inspect</div>
     <dialog id="editor">
       <form method="dialog"><button aria-label="Close">×</button></form>
       <h2 data-zh="粘贴 SSE 或 JSONL">Paste SSE or JSONL</h2>

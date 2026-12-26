@@ -27,6 +27,43 @@ let current,
   step = 0,
   timer = null,
   active = false;
+let category = '';
+const kindOf = (e) =>
+  ({ '#ffc575': 'tool', '#77dafa': 'text', '#74dfb0': 'end' })[color(e)] || 'other';
+function inFilter(e) {
+  return (
+    (!category || kindOf(e) === category) &&
+    e.kind.toLowerCase().includes($('find').value.toLowerCase().trim())
+  );
+}
+function setCategory(cat) {
+  category = cat;
+  for (const b of $('kinds').children)
+    b.setAttribute('aria-pressed', String(b.dataset.kind === cat));
+}
+for (const b of $('kinds').children)
+  b.onclick = () => {
+    setCategory(category === b.dataset.kind ? '' : b.dataset.kind);
+    $('find').value = '';
+    stop();
+    renderFrame(step);
+  };
+function argsPreview(call) {
+  const raw = call.valid ? JSON.stringify(call.arguments, null, 2) : call.raw || '…';
+  const pre = el('pre', '');
+  if (!call.valid || raw.length > 30000) {
+    pre.textContent = raw;
+    return pre;
+  }
+  for (const line of raw.split('\n')) {
+    const match = /^(\s*)("(?:\\.|[^"\\])*")(:\s*)(.*)$/.exec(line);
+    if (match) pre.append(match[1], el('b', match[2]), match[3], el('span', match[4]));
+    else pre.append(line);
+    pre.append('\n');
+  }
+  pre.lastChild?.remove();
+  return pre;
+}
 const ms = (value) => (value == null ? '—' : Number(value.toFixed(1)) + ' ms');
 function stop() {
   clearTimeout(timer);
@@ -41,6 +78,7 @@ function openStream(name, raw) {
   const result = replay.read();
   metrics = timeline(parsed);
   $('find').value = '';
+  setCategory('');
   current = parsed;
   full = result;
   updateComparison();
@@ -55,7 +93,7 @@ function openStream(name, raw) {
     const item = current.events[end - 1];
     const bar = el('button', '');
     bar.style.setProperty('--event', color(item));
-    bar.style.height = 9 + 26 * Math.sqrt(item.bytes / biggest) + 'px';
+    bar.style.height = 9 + 38 * Math.sqrt(item.bytes / biggest) + 'px';
     bar.title = '#' + end + ' · ' + item.kind;
     bar.setAttribute('aria-label', bar.title);
     bar.dataset.end = end;
@@ -86,12 +124,15 @@ function renderFrame(n) {
   }[result.status];
   $('status').className =
     result.status === 'complete' ? 'good' : result.status === 'replaying' ? '' : 'bad';
-  for (const bar of $('rail').children) bar.classList.toggle('active', +bar.dataset.end <= step);
+  let head = false;
+  for (const bar of $('rail').children) {
+    bar.classList.toggle('active', +bar.dataset.end <= step);
+    bar.classList.toggle('current-step', !head && +bar.dataset.end >= step);
+    if (+bar.dataset.end >= step) head = true;
+  }
   const feed = $('feed');
-  const needle = $('find').value.trim().toLowerCase();
-  const filtered = needle
-    ? current.events.filter((e) => e.kind.toLowerCase().includes(needle))
-    : current.events;
+  const needle = (category ? category + '|' : '') + $('find').value.trim().toLowerCase();
+  const filtered = needle ? current.events.filter(inFilter) : current.events;
   const cursor = needle ? filtered.findIndex((e) => e.number >= step) : step - 1;
   const start = Math.max(
     0,
@@ -170,10 +211,7 @@ function renderFrame(n) {
         call.valid ? 'good' : 'bad',
       ),
     );
-    block.append(
-      heading,
-      el('pre', call.valid ? JSON.stringify(call.arguments, null, 2) : call.raw || '…'),
-    );
+    block.append(heading, argsPreview(call));
     panel.append(block);
   }
 }
@@ -211,14 +249,13 @@ function load(name, raw) {
 }
 $('raw').onclick = showRaw;
 $('find').oninput = () => {
+  setCategory('');
   stop();
   renderFrame(step);
 };
 $('find').onkeydown = (e) => {
   if (e.key !== 'Enter') return;
-  const matches = current.events.filter((m) =>
-    m.kind.toLowerCase().includes(e.target.value.toLowerCase().trim()),
-  );
+  const matches = current.events.filter(inFilter);
   const next = matches.find((m) => m.number > step) || matches[0];
   if (next) seek(next.number);
 };
@@ -299,6 +336,7 @@ $('reference').onchange = async (e) => {
 $('slow').onclick = () => {
   if (metrics.largest) {
     $('find').value = '';
+    setCategory('');
     seek(metrics.largest.number);
   }
 };
@@ -306,6 +344,7 @@ $('jump').onclick = () => {
   const issue = full.issues.find((i) => i.number > step) || full.issues[0];
   if (issue) {
     $('find').value = '';
+    setCategory('');
     seek(issue.number);
     $('notice').hidden = false;
     $('notice').textContent = '#' + issue.number + ' · ' + issue.code;
@@ -372,6 +411,44 @@ $('lang').onclick = () => {
   translate();
   renderFrame(step);
 };
+document.addEventListener('keydown', (e) => {
+  if (
+    !current ||
+    e.altKey ||
+    e.ctrlKey ||
+    e.metaKey ||
+    document.querySelector('dialog[open]') ||
+    e.target.closest('input,textarea,select,button')
+  )
+    return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    seek(step + (e.key === 'ArrowLeft' ? -1 : 1));
+  }
+});
+window.addEventListener('dragover', (e) => {
+  if (e.dataTransfer.types.includes('Files')) {
+    e.preventDefault();
+    $('dropZone').hidden = false;
+  }
+});
+window.addEventListener('dragleave', (e) => {
+  if (!e.relatedTarget) $('dropZone').hidden = true;
+});
+window.addEventListener('drop', async (e) => {
+  if (!e.dataTransfer.files.length) return;
+  e.preventDefault();
+  $('dropZone').hidden = true;
+  try {
+    const f = e.dataTransfer.files[0];
+    if (f.size > limits.bytes) throw Error('File exceeds 8 MB.');
+    load(f.name, await f.text());
+    $('samples').value = 'mine';
+  } catch (error) {
+    $('notice').hidden = false;
+    $('notice').textContent = error.message;
+  }
+});
 translate();
 const saved = $('capture');
 if (saved) {

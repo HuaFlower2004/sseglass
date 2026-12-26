@@ -1,0 +1,50 @@
+{
+  "title": "SSEGlass",
+  "short": "Diagnose LLM streams and partial tool calls",
+  "skill": "inspect-stream",
+  "color": "#167BB6",
+  "en": "Find the first broken event in this stream and explain the evidence.",
+  "zh": "找出流式响应中第一个异常事件，检查工具参数是否完整。",
+  "shot": "inspector.png",
+  "runtime": [
+    "core.js",
+    "server.js"
+  ],
+  "actions": [
+    [
+      "open",
+      "Open a capture",
+      "打开录制"
+    ],
+    [
+      "paste",
+      "Paste a stream",
+      "粘贴响应流"
+    ],
+    [
+      "pin",
+      "Pin current baseline",
+      "固定当前基准"
+    ],
+    [
+      "jump",
+      "Next issue",
+      "下个异常"
+    ],
+    [
+      "slow",
+      "Jump to the longest pause",
+      "跳转最长停顿"
+    ],
+    [
+      "raw",
+      "Inspect raw event",
+      "查看原始事件"
+    ],
+    [
+      "report",
+      "Export diagnostics",
+      "导出诊断"
+    ]
+  ]
+}

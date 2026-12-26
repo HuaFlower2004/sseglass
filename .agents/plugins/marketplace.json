@@ -1,0 +1,20 @@
+{
+  "name": "odk-sseglass",
+  "interface": {
+    "displayName": "SSEGlass · OpenDevKit"
+  },
+  "plugins": [
+    {
+      "name": "sseglass",
+      "source": {
+        "source": "local",
+        "path": "./plugins/sseglass"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

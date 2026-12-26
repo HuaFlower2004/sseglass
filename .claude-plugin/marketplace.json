@@ -1,0 +1,17 @@
+{
+  "name": "odk-sseglass",
+  "owner": {
+    "name": "HuaFlower2004"
+  },
+  "metadata": {
+    "description": "Replay LLM event streams, reconstruct fragmented tool calls and catch truncated responses in a local inspector."
+  },
+  "plugins": [
+    {
+      "name": "sseglass",
+      "source": "./plugins/sseglass",
+      "description": "Replay LLM event streams, reconstruct fragmented tool calls and catch truncated responses in a local inspector.",
+      "category": "development"
+    }
+  ]
+}

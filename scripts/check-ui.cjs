@@ -59,6 +59,31 @@ async function verify() {
   try {
     await page.goto(url);
     await page.locator('#lang').waitFor();
+    const plugin = require('../plugin.json');
+    const installId = plugin.name + '@odk-' + plugin.name;
+    await page.click('#odk-install');
+    await widths();
+    await audit();
+    assert.ok((await page.innerText('#odk-steps')).includes('codex plugin add ' + installId));
+    await page.click('[data-host="claude"]');
+    assert.ok((await page.innerText('#odk-steps')).includes('claude plugin install ' + installId));
+    await page.keyboard.press('Escape');
+    const originalTheme = await page.locator('body').getAttribute('data-theme');
+    await page.click('#odk-theme');
+    await page.waitForTimeout(260);
+    assert.notEqual(await page.locator('body').getAttribute('data-theme'), originalTheme);
+    await audit();
+    await page.click('#odk-theme');
+    await page.waitForTimeout(240);
+    await page.keyboard.press('Control+k');
+    await page.fill('#odk-search', 'Claude Code');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.getAttribute('[data-host="claude"]', 'aria-pressed'), 'true');
+    await page.keyboard.press('Escape');
+
+    await page.click('[data-kind=tool]');
+    assert.ok((await page.locator('#feed button').count()) < 9);
+    await page.click('[data-kind=tool]');
     await widths();
     await audit();
     await page.click('#lang');

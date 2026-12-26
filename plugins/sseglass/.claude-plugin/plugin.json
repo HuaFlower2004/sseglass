@@ -1,0 +1,32 @@
+{
+  "name": "sseglass",
+  "version": "0.3.0",
+  "description": "Replay LLM event streams, reconstruct fragmented tool calls and catch truncated responses in a local inspector.",
+  "author": {
+    "name": "HuaFlower2004",
+    "url": "https://github.com/HuaFlower2004"
+  },
+  "homepage": "https://huaflower2004.github.io/sseglass/",
+  "repository": "https://github.com/HuaFlower2004/sseglass",
+  "license": "MIT",
+  "keywords": [
+    "sse",
+    "llm",
+    "streaming",
+    "openai",
+    "anthropic",
+    "debugging"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://huaflower2004.github.io/sseglass/",
+  "supportUrl": "https://github.com/HuaFlower2004/sseglass/issues",
+  "privacyPolicyUrl": "https://github.com/HuaFlower2004/sseglass/blob/main/PRIVACY.md",
+  "mcpServers": {
+    "sseglass-tools": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/agent/server.mjs"
+      ]
+    }
+  }
+}

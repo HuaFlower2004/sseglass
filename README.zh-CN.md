@@ -4,7 +4,40 @@
 
 **[中文演示](https://huaflower2004.github.io/sseglass/?lang=zh)** · [下载](https://github.com/HuaFlower2004/sseglass/releases/latest) · [English](README.md) · [中文调试器](docs/index.html?lang=zh) · [断流样例](examples/interrupted.jsonl)
 
+**[安装 Codex](https://huaflower2004.github.io/sseglass/?lang=zh&install=codex)** · **[安装 Claude Code](https://huaflower2004.github.io/sseglass/?lang=zh&install=claude)** · [Plugin ZIP](https://github.com/HuaFlower2004/sseglass/releases/download/v0.3.0/sseglass-plugin-0.3.0.zip) · [隐私](PRIVACY.md)
+
 ![流式响应调试界面](docs/tour.gif)
+
+### 添加到编程助手
+
+每个仓库单独提供一个自建市场。需要支持插件命令的客户端、Git 和 Node.js 20+。安装前请核对来源。**仅运行所用客户端对应的两条命令。** 安装会让客户端按需启动本机只读 MCP 服务，无需额外运行 npm install。
+
+#### Codex CLI
+
+```sh
+codex plugin marketplace add https://github.com/HuaFlower2004/sseglass.git
+codex plugin add sseglass@odk-sseglass
+```
+
+#### Claude Code
+
+```sh
+claude plugin marketplace add https://github.com/HuaFlower2004/sseglass.git
+claude plugin install sseglass@odk-sseglass
+```
+
+打开新会话试试以下请求。
+
+```text
+Codex   $sseglass:inspect-stream 找出流式响应中第一个异常事件，检查工具参数是否完整。
+Claude  /sseglass:inspect-stream 找出流式响应中第一个异常事件，检查工具参数是否完整。
+```
+
+检查已脱敏的响应流或对比两份录制。流中的工具调用只作为数据分析。 可用工具为 `inspect_stream` · `compare_streams`。
+
+[安装、离线使用与卸载说明](PLUGIN.md) · [界面与插件更新](CHANGELOG.md)
+
+按 `Ctrl+K` 或 `⌘K` 搜索操作。新增拖放、事件类型筛选、键盘逐帧导航和工具参数着色。 可切换深浅主题。已安装的助手可能将工具参数与结果传给自身服务，请先移除敏感数据。
 
 ## 在本机复现限流与断流
 

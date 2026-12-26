@@ -1,5 +1,15 @@
 # SSEGlass release notes
 
+## 0.3.0
+
+Install the plugin from this repository in Codex or Claude Code. The package includes a dedicated skill, 2 read-only local MCP tools and a CLI fallback. [Installation guide](PLUGIN.md)
+
+Drop a file onto the page. Filter event categories, move with the arrow keys and inspect syntax-highlighted tool arguments. Switch color schemes, search commands with Ctrl+K or ⌘K, and copy the installation steps from the interface.
+
+### 中文更新
+
+新增双客户端独立插件市场、只读 MCP 工具、安装面板、深浅主题和快捷操作。新增拖放、事件类型筛选、键盘逐帧导航和工具参数着色。
+
 ## 0.2.0
 
 Compare captures, jump to the longest gap, validate tool-call drift and reproduce failures with a local streaming fixture server.

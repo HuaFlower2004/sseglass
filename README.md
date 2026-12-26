@@ -4,7 +4,40 @@
 
 **[Live demo](https://huaflower2004.github.io/sseglass/)** · [Download](https://github.com/HuaFlower2004/sseglass/releases/latest) · [简体中文](README.zh-CN.md) · [Local inspector](docs/index.html) · [Interrupted capture](examples/interrupted.jsonl)
 
+**[Install for Codex](https://huaflower2004.github.io/sseglass/?lang=en&install=codex)** · **[Install for Claude Code](https://huaflower2004.github.io/sseglass/?lang=en&install=claude)** · [Plugin ZIP](https://github.com/HuaFlower2004/sseglass/releases/download/v0.3.0/sseglass-plugin-0.3.0.zip) · [Privacy](PRIVACY.md)
+
 ![A recorded Responses stream reconstructed in SSEGlass](docs/tour.gif)
+
+### Use with a coding assistant
+
+This repository is an independent marketplace for one plugin. Use a plugin-enabled client with Git and Node.js 20+ on PATH. Review the source, then run only the two commands for your client. The host may start the bundled read-only MCP process. No extra npm install is needed.
+
+#### Codex CLI
+
+```sh
+codex plugin marketplace add https://github.com/HuaFlower2004/sseglass.git
+codex plugin add sseglass@odk-sseglass
+```
+
+#### Claude Code
+
+```sh
+claude plugin marketplace add https://github.com/HuaFlower2004/sseglass.git
+claude plugin install sseglass@odk-sseglass
+```
+
+Start a new chat and try the matching command.
+
+```text
+Codex   $sseglass:inspect-stream Find the first broken event in this stream and explain the evidence.
+Claude  /sseglass:inspect-stream Find the first broken event in this stream and explain the evidence.
+```
+
+Inspect a redacted event stream or compare two captures. The plugin never executes the tool calls it sees. Available tools include `inspect_stream` · `compare_streams`.
+
+[Setup, offline install and removal](PLUGIN.md) · [Release notes](CHANGELOG.md)
+
+Press `Ctrl+K` or `⌘K` for quick actions. Drop a file onto the page. Filter event categories, move with the arrow keys and inspect syntax-highlighted tool arguments. Light and dark themes are available. The host may send tool arguments and replies to its service. Remove sensitive data first.
 
 ## Reproduce a client failure locally
 

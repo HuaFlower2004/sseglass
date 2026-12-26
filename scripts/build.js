@@ -1,3 +1,4 @@
+import { decorate } from '../src/decorate.js';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { examples } from '../src/core.js';
@@ -11,7 +12,7 @@ const code = ['core', 'app']
 const page = read('src/page.html')
   .replace('/* css */', () => read('src/style.css'))
   .replace('/* js */', () => code.replace(/<\/script/gi, '<\\/script'));
-writeFileSync('docs/index.html', page);
+writeFileSync('docs/index.html', decorate(page));
 for (const [file, value] of Object.entries(examples))
   writeFileSync(
     'examples/' + file,

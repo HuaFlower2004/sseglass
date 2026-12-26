@@ -1,0 +1,44 @@
+{
+  "name": "sseglass",
+  "version": "0.3.0",
+  "description": "Replay LLM event streams, reconstruct fragmented tool calls and catch truncated responses in a local inspector.",
+  "author": {
+    "name": "HuaFlower2004",
+    "url": "https://github.com/HuaFlower2004"
+  },
+  "homepage": "https://huaflower2004.github.io/sseglass/",
+  "repository": "https://github.com/HuaFlower2004/sseglass",
+  "license": "MIT",
+  "keywords": [
+    "sse",
+    "llm",
+    "streaming",
+    "openai",
+    "anthropic",
+    "debugging"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "SSEGlass",
+    "shortDescription": "Diagnose LLM streams and partial tool calls",
+    "longDescription": "Replay LLM event streams, reconstruct fragmented tool calls and catch truncated responses in a local inspector.",
+    "developerName": "HuaFlower2004",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://huaflower2004.github.io/sseglass/",
+    "privacyPolicyURL": "https://github.com/HuaFlower2004/sseglass/blob/main/PRIVACY.md",
+    "defaultPrompt": [
+      "Find the first broken event in this stream and explain the evidence.",
+      "找出流式响应中第一个异常事件，检查工具参数是否完整。"
+    ],
+    "brandColor": "#167BB6",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "screenshots": [
+      "./docs/inspector.png"
+    ]
+  }
+}

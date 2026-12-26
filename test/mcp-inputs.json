@@ -1,0 +1,19 @@
+[
+  [
+    "inspect_stream",
+    {
+      "stream": "data: {\"type\":\"message_start\"}\n\ndata: {\"type\":\"message_stop\"}\n\n"
+    },
+    "status",
+    "complete"
+  ],
+  [
+    "compare_streams",
+    {
+      "baseline": "data: {\"type\":\"message_stop\"}\n\n",
+      "candidate": "data: {\"type\":\"message_stop\"}\n\n"
+    },
+    "textEqual",
+    true
+  ]
+]
